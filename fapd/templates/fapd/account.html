@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% block content %}
+
+<!-- <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.css">
+<script type="text/javascript" src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.js"></script> -->
+<script src="{% static 'js/account.js' %}"></script>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <button type="button" class="btn btn-primary" id="btn-open-add-row-account">إضافة سجل</button>
+    </div>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <div class="alert alert-success d-none" id="successMsg">jl</div>
+    <div class="alert alert-danger d-none" id="errorMsg">jl</div>
+
+    <div class="modal fade" id="account-form-dialgo">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <button type="button" class="btn-close" id="btn-close-account-dialog"></button>
+                </div>
+
+                <div class="modal-body">
+                        <div id="container-form-account">
+                            {% crispy form %}
+                        </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" id="btn-save-account">حفظ</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+    <table id="account-datatable" style="text-align: center;">
+        <thead>
+            <tr>
+                <th>الإسم</th>
+                <th>الرقم</th>
+                <th>الرصيد</th>
+                <th>الوصف</th>
+                <th>الإجرائات</th>
+            </tr>
+        </thead>
+
+
+    </table>
+    
+
+
+
+
+</body>
+</html>
+
+
+
+<script>
+    $(document).ready(function() {
+        
+    
+        $('#account-datatable').DataTable({
+            serverSide: true,
+            processing:true,
+            ajax:({url: "{% url 'account-datatable' %}",}),
+            columns: [
+                {data: 'name', title: 'الاسم'},
+                {data: 'number', title: 'الرقم'},
+                {data: 'balance', title: 'الرصيد'},
+                {data: 'description', title: 'الوصف'},
+                {data: 'action', title: 'الإجراءات'},
+            ]
+        })
+
+    })
+</script>
+
+{% endblock content %}
+

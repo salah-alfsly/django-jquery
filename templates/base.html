@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    {% load static %}
+    <head>
+        <meta charset="UTF-8">
+        <title>Document</title>
+        <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
+        <script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+            <script src="{% static 'js/jquery-3.7.0.min.js' %}"></script>
+
+        <link rel="stylesheet" href="{% static 'datatables/css/datatables.min.css' %}">
+        <!-- <link rel="stylesheet" href="{% static 'datatables/css/dataTables.bootstrap5.min.css' %}"> -->
+        <script src="{% static 'datatables/js/datatables.min.js' %}"></script>
+        <!-- <script src="{% static 'datatables/js/jquery.dataTables.min.js' %}"></script> -->
+        <!-- <script src="{% static 'datatables/js/dataTables.bootstrap5.min.js' %}"></script> -->
+        
+        <script>
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    // هل يبدأ باسم الكوكي المطلوب؟
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        const csrftoken = getCookie('csrftoken');
+
+        $.ajaxSetup({
+            beforeSend: function(xhr, settings) {
+                if (!(/^GET|HEAD|OPTIONS|TRACE$/i.test(settings.type))) {
+                    xhr.setRequestHeader("X-CSRFToken", csrftoken);
+                }
+            }
+        });
+        </script>
+        
+
+    </head>
+    <body>
+
+        <nav>
+            <a href="{% url 'account' %}">الحساب</a>
+            <a href="{% url 'generalledger' %}">الإستاذ العام</a>
+        </nav>
+        
+
+        
+
+        {% block content %}
+
+        {% endblock content %}
+    
+</body>
+</html>
